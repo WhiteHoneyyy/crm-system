@@ -1,0 +1,34 @@
+{% extends "_base.html" %}
+
+{% block content %}
+<h2 class="fw-bold">Детальная информация о контракте</h2>
+<div class="row bg-white px-3 py-3 mx-2 my-5 rounded pb-5 shadow-lg">
+    <div class="col"></div>
+    <div class="col">
+        <div class="card border-dark shadow" style="background: #eee">
+            <div class="card-body">
+                <h5 class="card-title fw-bold">{{ object.name }}</h5>
+                <p class="card-text">Услуга: {{ object.product.name }}</p>
+    <p>Дата заключения: {{ object.start_date }}</p>
+    <p>Период действия: {{ object.duration }}</p>
+                <div class="d-flex justify-content-end fw-bold">{{ object.amount }}руб</div>
+                <div class="d-flex justify-content-center fw-bold">
+                    {% if object.document %}
+    <a href="{% url 'contracts-download' object.pk %}"
+       class="btn btn-secondary">Скачать документ</a>
+    {% endif %}
+    {% if perms.crm.change_contract %}
+    <a href="{% url 'contracts-edit' object.pk %}"
+       class="btn btn-primary ms-2">Редактировать</a>
+    {% endif %}
+    {% if perms.crm.delete_contract %}
+    <a href="{% url 'contracts-delete' object.pk %}"
+       class="btn btn-danger ms-2">Удалить</a>
+    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col"></div>
+</div>
+{% endblock %}

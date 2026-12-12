@@ -1,0 +1,39 @@
+{% extends "_base.html" %}
+
+{% block content %}
+<h2 class="fw-bold">Статистика рекламных кампаний</h2>
+
+<div class="row bg-white px-3 py-3 mx-2 my-5 rounded pb-5 shadow-lg">
+    <div class="col">
+        <ul class="list-group">
+            {% for ad in ads %}
+            <li class="list-group-item list-group-item-light">
+                <h5>
+                    {% if perms.crm.view_advertisement %}
+                    <a href="{% url 'ads-detail' ad.pk %}"
+                       class="text-decoration-none link-dark">
+                        {{ ad.name }}
+                    </a>
+                    {% else %}
+                    {{ ad.name }}
+                    {% endif %}
+                </h5>
+
+                <p>Потенциальных клиентов: {{ ad.leads_count }}</p>
+                <p>Активных клиентов: {{ ad.customers_count }}</p>
+                <p>Рекламный бюджет: {{ ad.budget|floatformat:2 }}</p>
+                <p>Доход от контрактов: {{ ad.revenue|floatformat:2 }}</p>
+                <p>
+                    Соотношение доходов к расходам:
+                    {{ ad.profit|default_if_none:"Не определено" }}
+                </p>
+            </li>
+            {% empty %}
+            <li class="list-group-item">
+                Рекламные кампании отсутствуют.
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
