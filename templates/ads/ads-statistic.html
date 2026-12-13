@@ -9,7 +9,7 @@
             {% for ad in ads %}
             <li class="list-group-item list-group-item-light">
                 <h5>
-                    {% if perms.crm.view_advertisement %}
+                    {% if perms.advertisements.view_advertisement %}
                     <a href="{% url 'ads-detail' ad.pk %}"
                        class="text-decoration-none link-dark">
                         {{ ad.name }}

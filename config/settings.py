@@ -15,6 +15,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from common.constants import CRM_APPLICATIONS
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -39,7 +41,10 @@ ALLOWED_HOSTS = [
 
 # Application definition
 
+
 INSTALLED_APPS = [
+    "users",
+    *CRM_APPLICATIONS,
     "crm.apps.CrmConfig",
     'django.contrib.admin',
     'django.contrib.auth',

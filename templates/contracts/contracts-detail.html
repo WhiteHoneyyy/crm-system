@@ -17,11 +17,11 @@
     <a href="{% url 'contracts-download' object.pk %}"
        class="btn btn-secondary">Скачать документ</a>
     {% endif %}
-    {% if perms.crm.change_contract %}
+    {% if perms.contracts.change_contract %}
     <a href="{% url 'contracts-edit' object.pk %}"
        class="btn btn-primary ms-2">Редактировать</a>
     {% endif %}
-    {% if perms.crm.delete_contract %}
+    {% if perms.contracts.delete_contract %}
     <a href="{% url 'contracts-delete' object.pk %}"
        class="btn btn-danger ms-2">Удалить</a>
     {% endif %}

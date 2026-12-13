@@ -4,7 +4,7 @@
 <h2 class="fw-bold">Активные клиенты</h2>
 <div class="row bg-white px-3 py-3 mx-2 my-5 rounded pb-5 shadow-lg">
     <div class="hstack gap-3 pb-4">
-        {% if perms.crm.view_lead %}
+        {% if perms.leads.view_lead %}
     <a href="{% url 'leads-list' %}" class="btn btn-secondary">
         Перейти к потенциальным клиентам
     </a>
@@ -15,7 +15,7 @@
             {% for customer in customers %}
             <li class="list-group-item list-group-item-light d-flex justify-content-between">
                 <a href="{% url 'customers-detail' customer.pk %}" class="text-decoration-none link-dark">{{ customer.lead.full_name }}</a>
-                {% if perms.crm.delete_customer %}
+                {% if perms.customers.delete_customer %}
     <a href="{% url 'customers-delete' customer.pk %}"
        class="btn btn-danger">Удалить</a>
     {% endif %}

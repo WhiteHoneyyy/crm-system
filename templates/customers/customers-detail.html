@@ -14,11 +14,11 @@
     <p>Сумма: {{ object.contract.amount }}</p>
                 <div class="d-flex justify-content-end fw-bold">{{ object.lead.email }}</div>
                 <div class="d-flex justify-content-center fw-bold">
-                    {% if perms.crm.change_customer %}
+                    {% if perms.customers.change_customer %}
     <a href="{% url 'customers-edit' object.pk %}"
        class="btn btn-primary">Редактировать</a>
     {% endif %}
-    {% if perms.crm.delete_customer %}
+    {% if perms.customers.delete_customer %}
     <a href="{% url 'customers-delete' object.pk %}"
        class="btn btn-danger ms-2">Удалить</a>
     {% endif %}

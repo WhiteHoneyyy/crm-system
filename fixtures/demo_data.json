@@ -1,0 +1,92 @@
+[
+  {
+    "model": "products.product",
+    "pk": 1001,
+    "fields": {
+      "name": "Разработка сайта",
+      "description": "Создание корпоративного сайта",
+      "price": "50000.00"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 1002,
+    "fields": {
+      "name": "SEO-продвижение",
+      "description": "Поисковая оптимизация сайта",
+      "price": "30000.00"
+    }
+  },
+  {
+    "model": "advertisements.advertisement",
+    "pk": 1001,
+    "fields": {
+      "name": "Продвижение разработки сайтов",
+      "product": 1001,
+      "channel": "Контекстная реклама",
+      "budget": "10000.00",
+      "is_active": true
+    }
+  },
+  {
+    "model": "advertisements.advertisement",
+    "pk": 1002,
+    "fields": {
+      "name": "Продвижение SEO-услуг",
+      "product": 1002,
+      "channel": "Социальные сети",
+      "budget": "5000.00",
+      "is_active": false
+    }
+  },
+  {
+    "model": "leads.lead",
+    "pk": 1001,
+    "fields": {
+      "full_name": "Демонстрационный клиент 1",
+      "phone": "+70000000001",
+      "email": "client1@example.com",
+      "advertisement": 1001
+    }
+  },
+  {
+    "model": "leads.lead",
+    "pk": 1002,
+    "fields": {
+      "full_name": "Демонстрационный клиент 2",
+      "phone": "+70000000002",
+      "email": "client2@example.com",
+      "advertisement": 1001
+    }
+  },
+  {
+    "model": "leads.lead",
+    "pk": 1003,
+    "fields": {
+      "full_name": "Демонстрационный клиент 3",
+      "phone": "+70000000003",
+      "email": "client3@example.com",
+      "advertisement": 1002
+    }
+  },
+  {
+    "model": "contracts.contract",
+    "pk": 1001,
+    "fields": {
+      "name": "Демонстрационный договор №1",
+      "product": 1001,
+      "document": "contracts/demo_contract.pdf",
+      "start_date": "2026-12-01",
+      "duration": "30 00:00:00",
+      "amount": "50000.00"
+    }
+  },
+  {
+    "model": "customers.customer",
+    "pk": 1001,
+    "fields": {
+      "lead": 1001,
+      "contract": 1001
+    }
+  }
+]
